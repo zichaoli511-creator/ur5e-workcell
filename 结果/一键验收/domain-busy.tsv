@@ -1,0 +1,4 @@
+mode	status	exit_code	completed_trajectories	position_error_mm	orientation_error_rad	detail
+scene	FAIL	1				未得到本轮运行目录，复跑退出码 1
+blocked	FAIL	1				未得到本轮运行目录，复跑退出码 1
+detour	FAIL	1				未得到本轮运行目录，复跑退出码 1

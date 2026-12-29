@@ -1,0 +1,11 @@
+--- ur5e_workcell/src/run_cycle.cpp
++++ ur5e_workcell/src/run_cycle.cpp
+@@ -42,7 +42,7 @@
+ constexpr double table_center_z = 0.32;
+ constexpr double table_thickness = 0.04;
+ constexpr double blocker_height = 0.18;
+-constexpr std::array<double, 3> work_position{0.46, 0.40, 0.42};
++constexpr std::array<double, 3> work_position{0.46, 0.40, 0.47};
+ 
+ const JointTarget ready{
+     {"shoulder_pan_joint", 0.25}, {"shoulder_lift_joint", -1.57}, {"elbow_joint", 0.15},

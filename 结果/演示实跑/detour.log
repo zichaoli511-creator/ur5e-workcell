@@ -1,0 +1,52 @@
+[INFO] [1798544340.079336203] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.0144708 seconds
+[INFO] [1798544340.079566947] [moveit_robot_model.robot_model]: Loading robot model 'ur'...
+[INFO] [1798544340.079578456] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1798544340.144623316] [move_group_interface]: Ready to take commands for planning group ur_manipulator.
+[INFO] [1798544340.156253137] [ur5e_run_cycle]: scene=APPLIED object=workcell_table input_frame=base_link server_frame=world center_m=(0.48,0.38,0.32) size_m=(0.48,0.42,0.04) top_z_m=0.34
+[INFO] [1798544340.157143537] [ur5e_run_cycle]: scene=APPLIED object=workcell_path_obstacle input_frame=base_link server_frame=world center_m=(0.42,0.35,0.84) size_m=(0.16,0.18,0.16) top_z_m=0.92
+[INFO] [1798544340.373029044] [moveit_ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[INFO] [1798544340.374650516] [move_group_interface]: MoveGroup action client/server ready
+[INFO] [1798544340.375233718] [move_group_interface]: Planning request accepted
+[INFO] [1798544340.414311003] [move_group_interface]: Planning request complete!
+[INFO] [1798544340.414776076] [move_group_interface]: time taken to generate plan: 0.0345003 seconds
+[INFO] [1798544340.414798735] [ur5e_run_cycle]: stage=move_to_ready plan_code=1 trajectory_points=11
+[INFO] [1798544340.415394012] [move_group_interface]: Execute request accepted
+[INFO] [1798544341.472880446] [move_group_interface]: Execute request success!
+[INFO] [1798544341.473666715] [ur5e_run_cycle]: stage=move_to_ready execute_code=1
+[INFO] [1798544341.474321914] [ur5e_run_cycle]: stage=move_to_ready joint=elbow_joint target_rad=0.150000 measured_rad=0.149845
+[INFO] [1798544341.474352276] [ur5e_run_cycle]: stage=move_to_ready joint=shoulder_lift_joint target_rad=-1.570000 measured_rad=-1.569083
+[INFO] [1798544341.474360380] [ur5e_run_cycle]: stage=move_to_ready joint=shoulder_pan_joint target_rad=0.250000 measured_rad=0.249731
+[INFO] [1798544341.474366851] [ur5e_run_cycle]: stage=move_to_ready joint=wrist_1_joint target_rad=-1.720000 measured_rad=-1.719345
+[INFO] [1798544341.474372401] [ur5e_run_cycle]: stage=move_to_ready joint=wrist_2_joint target_rad=0.000000 measured_rad=0.000085
+[INFO] [1798544341.474378652] [ur5e_run_cycle]: stage=move_to_ready joint=wrist_3_joint target_rad=0.000000 measured_rad=-0.000205
+[INFO] [1798544341.474384231] [ur5e_run_cycle]: stage=move_to_ready max_abs_target_error_rad=0.000917
+[INFO] [1798544341.474401190] [ur5e_run_cycle]: stage=move_to_work frame=base_link tool=tool0 target_xyz_m=(0.460,0.400,0.420)
+[INFO] [1798544341.476688032] [ur5e_run_cycle]: stage=move_to_work ik_code=1 avoid_collisions=true
+[INFO] [1798544341.480413968] [move_group_interface]: MoveGroup action client/server ready
+[INFO] [1798544341.480905641] [move_group_interface]: Planning request accepted
+[INFO] [1798544341.560615043] [move_group_interface]: Planning request complete!
+[INFO] [1798544341.561000144] [move_group_interface]: time taken to generate plan: 0.0626094 seconds
+[INFO] [1798544341.561026559] [ur5e_run_cycle]: stage=move_to_work plan_code=1 trajectory_points=54
+[INFO] [1798544341.581148974] [ur5e_run_cycle]: stage=move_to_work reference=joint_linear start_valid=true goal_valid=true samples=21 invalid_samples=8 first_obstacle_contact=wrist_2_link/workcell_path_obstacle fraction=0.40
+[INFO] [1798544341.627431551] [ur5e_run_cycle]: stage=move_to_work planned_samples=107 invalid_samples=0
+[INFO] [1798544341.628123718] [move_group_interface]: Execute request accepted
+[INFO] [1798544346.940743468] [move_group_interface]: Execute request success!
+[INFO] [1798544346.941766222] [ur5e_run_cycle]: stage=move_to_work execute_code=1
+[INFO] [1798544346.942696270] [ur5e_run_cycle]: stage=move_to_work frame=base_link tool=tool0 measured_xyz_m=(0.459708,0.400305,0.420843)
+[INFO] [1798544346.942724322] [ur5e_run_cycle]: stage=move_to_work position_error_m=0.000943 orientation_error_rad=0.001857
+[INFO] [1798544346.944385326] [move_group_interface]: MoveGroup action client/server ready
+[INFO] [1798544346.944851059] [move_group_interface]: Planning request accepted
+[INFO] [1798544347.041389390] [move_group_interface]: Planning request complete!
+[INFO] [1798544347.041635221] [move_group_interface]: time taken to generate plan: 0.0600476 seconds
+[INFO] [1798544347.041658010] [ur5e_run_cycle]: stage=return_to_ready plan_code=1 trajectory_points=71
+[INFO] [1798544347.042297773] [move_group_interface]: Execute request accepted
+[INFO] [1798544354.055501489] [move_group_interface]: Execute request success!
+[INFO] [1798544354.055893737] [ur5e_run_cycle]: stage=return_to_ready execute_code=1
+[INFO] [1798544354.056342777] [ur5e_run_cycle]: stage=return_to_ready joint=elbow_joint target_rad=0.150000 measured_rad=0.150782
+[INFO] [1798544354.056370572] [ur5e_run_cycle]: stage=return_to_ready joint=shoulder_lift_joint target_rad=-1.570000 measured_rad=-1.569380
+[INFO] [1798544354.056378377] [ur5e_run_cycle]: stage=return_to_ready joint=shoulder_pan_joint target_rad=0.250000 measured_rad=0.250284
+[INFO] [1798544354.056383738] [ur5e_run_cycle]: stage=return_to_ready joint=wrist_1_joint target_rad=-1.720000 measured_rad=-1.720009
+[INFO] [1798544354.056388648] [ur5e_run_cycle]: stage=return_to_ready joint=wrist_2_joint target_rad=0.000000 measured_rad=-0.000377
+[INFO] [1798544354.056393317] [ur5e_run_cycle]: stage=return_to_ready joint=wrist_3_joint target_rad=0.000000 measured_rad=-0.000895
+[INFO] [1798544354.056397465] [ur5e_run_cycle]: stage=return_to_ready max_abs_target_error_rad=0.000895
+[INFO] [1798544354.056442093] [ur5e_run_cycle]: cycle=SUCCEEDED

@@ -1,0 +1,55 @@
+{
+  "robot": "UR5e",
+  "planning_group": "ur_manipulator",
+  "controllers": {
+    "joint_state_broadcaster": "active",
+    "joint_trajectory_controller": "active"
+  },
+  "moveit_plan_code": 1,
+  "moveit_execute_code": 1,
+  "trajectory_action": "/joint_trajectory_controller/follow_joint_trajectory",
+  "trajectory_action_status": {
+    "10af9c4ed8937c55fd94f10a2a7d860e": 4
+  },
+  "trajectory_points": 12,
+  "trajectory_duration_s": 1.001564901,
+  "joint_states_before": {
+    "stamp_ns": 1797410198221960218,
+    "positions_rad": {
+      "shoulder_pan_joint": 0.0,
+      "shoulder_lift_joint": -1.57,
+      "elbow_joint": 0.0,
+      "wrist_1_joint": -1.57,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": 0.0
+    }
+  },
+  "target_positions_rad": {
+    "shoulder_pan_joint": 0.25,
+    "shoulder_lift_joint": -1.57,
+    "elbow_joint": 0.0,
+    "wrist_1_joint": -1.57,
+    "wrist_2_joint": 0.0,
+    "wrist_3_joint": 0.0
+  },
+  "planned_end_positions_rad": {
+    "shoulder_pan_joint": 0.2507830630587414,
+    "shoulder_lift_joint": -1.569927398443222,
+    "elbow_joint": 0.0007560457191430033,
+    "wrist_1_joint": -1.570692962525878,
+    "wrist_2_joint": -0.0004256208962760866,
+    "wrist_3_joint": 0.0003603027448989451
+  },
+  "joint_states_after": {
+    "stamp_ns": 1797410199316066571,
+    "positions_rad": {
+      "shoulder_pan_joint": 0.2507830630587414,
+      "shoulder_lift_joint": -1.569927398443222,
+      "elbow_joint": 0.0007560457191430033,
+      "wrist_1_joint": -1.570692962525878,
+      "wrist_2_joint": -0.0004256208962760866,
+      "wrist_3_joint": 0.0003603027448989451
+    }
+  },
+  "max_abs_target_error_rad": 0.0007830630587413734
+}

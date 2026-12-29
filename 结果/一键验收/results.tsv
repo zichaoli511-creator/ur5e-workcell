@@ -1,0 +1,4 @@
+mode	status	exit_code	completed_trajectories	position_error_mm	orientation_error_rad	detail
+scene	PASS	0	3	0.39	0.000681	完成三段往返
+blocked	PASS	1	1			作业位 IK -31，接触 wrist_1_link/workcell_blocker
+detour	PASS	0	3	0.605	0.001755	直接关节插值 8/21 无效，去程抽查 0/117 无效，首次接触 wrist_2_link/workcell_path_obstacle @ 0.40

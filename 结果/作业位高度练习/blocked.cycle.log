@@ -1,0 +1,28 @@
+[INFO] [1798527406.320405147] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.0114804 seconds
+[INFO] [1798527406.320731264] [moveit_robot_model.robot_model]: Loading robot model 'ur'...
+[INFO] [1798527406.320744747] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1798527406.382688067] [move_group_interface]: Ready to take commands for planning group ur_manipulator.
+[INFO] [1798527406.394051678] [ur5e_run_cycle]: scene=APPLIED object=workcell_table input_frame=base_link server_frame=world center_m=(0.48,0.38,0.32) size_m=(0.48,0.42,0.04) top_z_m=0.34
+[INFO] [1798527406.394809443] [ur5e_run_cycle]: scene=APPLIED object=workcell_blocker input_frame=base_link server_frame=world center_m=(0.46,0.40,0.43) size_m=(0.16,0.16,0.18) top_z_m=0.52
+[INFO] [1798527406.610274411] [moveit_ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[INFO] [1798527406.612754590] [move_group_interface]: MoveGroup action client/server ready
+[INFO] [1798527406.613396923] [move_group_interface]: Planning request accepted
+[INFO] [1798527406.631249142] [move_group_interface]: Planning request complete!
+[INFO] [1798527406.631502063] [move_group_interface]: time taken to generate plan: 0.0137978 seconds
+[INFO] [1798527406.631529160] [ur5e_run_cycle]: stage=move_to_ready plan_code=1 trajectory_points=11
+[INFO] [1798527406.632133256] [move_group_interface]: Execute request accepted
+[INFO] [1798527407.686595973] [move_group_interface]: Execute request success!
+[INFO] [1798527407.687192675] [ur5e_run_cycle]: stage=move_to_ready execute_code=1
+[INFO] [1798527407.688037647] [ur5e_run_cycle]: stage=move_to_ready joint=elbow_joint target_rad=0.150000 measured_rad=0.150850
+[INFO] [1798527407.688069049] [ur5e_run_cycle]: stage=move_to_ready joint=shoulder_lift_joint target_rad=-1.570000 measured_rad=-1.570286
+[INFO] [1798527407.688078021] [ur5e_run_cycle]: stage=move_to_ready joint=shoulder_pan_joint target_rad=0.250000 measured_rad=0.249553
+[INFO] [1798527407.688083739] [ur5e_run_cycle]: stage=move_to_ready joint=wrist_1_joint target_rad=-1.720000 measured_rad=-1.719075
+[INFO] [1798527407.688089717] [ur5e_run_cycle]: stage=move_to_ready joint=wrist_2_joint target_rad=0.000000 measured_rad=0.000443
+[INFO] [1798527407.688095415] [ur5e_run_cycle]: stage=move_to_ready joint=wrist_3_joint target_rad=0.000000 measured_rad=0.000558
+[INFO] [1798527407.688100161] [ur5e_run_cycle]: stage=move_to_ready max_abs_target_error_rad=0.000925
+[INFO] [1798527407.688109934] [ur5e_run_cycle]: stage=move_to_work frame=base_link tool=tool0 target_xyz_m=(0.460,0.400,0.470)
+[INFO] [1798527407.695320190] [ur5e_run_cycle]: stage=move_to_work ik_code=-31 avoid_collisions=true
+[INFO] [1798527407.695961918] [ur5e_run_cycle]: stage=move_to_work diagnostic_ik_code=1 avoid_collisions=false
+[INFO] [1798527407.697910490] [ur5e_run_cycle]: stage=move_to_work diagnosis=goal_collision state_valid=false contact=wrist_2_link/workcell_blocker
+[ERROR] [1798527407.729255320] [ur5e_run_cycle]: cycle=FAILED move_to_work: collision-aware IK rejected the blocked goal
+[ros2run]: Process exited with failure 1

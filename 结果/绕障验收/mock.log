@@ -1,0 +1,123 @@
+[INFO] [launch]: All log files can be found below [本机路径已省略]
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ros2_control_node-1]: process started with pid [920]
+[INFO] [robot_state_publisher-2]: process started with pid [922]
+[INFO] [trajectory_until_node-3]: process started with pid [925]
+[INFO] [spawner-4]: process started with pid [927]
+[INFO] [spawner-5]: process started with pid [929]
+[trajectory_until_node-3] 1798528733.824893 [89] trajectory: selected interface "lo" is not multicast-capable: disabling multicast
+[robot_state_publisher-2] 1798528733.825310 [89] robot_stat: selected interface "lo" is not multicast-capable: disabling multicast
+[ros2_control_node-1] 1798528733.825786 [89] ros2_contr: selected interface "lo" is not multicast-capable: disabling multicast
+[robot_state_publisher-2] [INFO] [1798528733.846643400] [robot_state_publisher]: got segment base
+[robot_state_publisher-2] [INFO] [1798528733.846998756] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1798528733.847028612] [robot_state_publisher]: got segment base_link_inertia
+[robot_state_publisher-2] [INFO] [1798528733.847034812] [robot_state_publisher]: got segment flange
+[robot_state_publisher-2] [INFO] [1798528733.847039529] [robot_state_publisher]: got segment forearm_link
+[robot_state_publisher-2] [INFO] [1798528733.847043605] [robot_state_publisher]: got segment ft_frame
+[robot_state_publisher-2] [INFO] [1798528733.847047942] [robot_state_publisher]: got segment shoulder_link
+[robot_state_publisher-2] [INFO] [1798528733.847052028] [robot_state_publisher]: got segment tool0
+[robot_state_publisher-2] [INFO] [1798528733.847056415] [robot_state_publisher]: got segment upper_arm_link
+[robot_state_publisher-2] [INFO] [1798528733.847060561] [robot_state_publisher]: got segment world
+[robot_state_publisher-2] [INFO] [1798528733.847064608] [robot_state_publisher]: got segment wrist_1_link
+[robot_state_publisher-2] [INFO] [1798528733.847068544] [robot_state_publisher]: got segment wrist_2_link
+[robot_state_publisher-2] [INFO] [1798528733.847072460] [robot_state_publisher]: got segment wrist_3_link
+[ros2_control_node-1] [WARN] [1798528733.890501677] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[ros2_control_node-1] [INFO] [1798528733.891492951] [resource_manager]: Loading hardware 'ur5e'
+[ros2_control_node-1] [INFO] [1798528733.894805321] [resource_manager]: Initialize hardware 'ur5e'
+[ros2_control_node-1] [WARN] [1798528733.894924274] [mock_generic_system]: Parameter 'fake_sensor_commands' has been deprecated from usage. Use'mock_sensor_commands' instead.
+[ros2_control_node-1] [WARN] [1798528733.895041624] [mock_generic_system]: Parsing of optional initial interface values failed or uses a deprecated format. Add initial values for every state interface in the ros2_control.xacro. For example:
+[ros2_control_node-1] <state_interface name="velocity">
+[ros2_control_node-1]   <param name="initial_value">0.0</param>
+[ros2_control_node-1] </state_interface>
+[ros2_control_node-1] [INFO] [1798528733.895051569] [resource_manager]: Successful initialization of hardware 'ur5e'
+[ros2_control_node-1] [INFO] [1798528733.895313502] [resource_manager]: 'configure' hardware 'ur5e'
+[ros2_control_node-1] [INFO] [1798528733.895326292] [resource_manager]: Successful 'configure' of hardware 'ur5e'
+[ros2_control_node-1] [INFO] [1798528733.895358481] [resource_manager]: 'activate' hardware 'ur5e'
+[ros2_control_node-1] [INFO] [1798528733.895363840] [resource_manager]: Successful 'activate' of hardware 'ur5e'
+[ros2_control_node-1] [INFO] [1798528733.899709795] [controller_manager]: update rate is 500 Hz
+[ros2_control_node-1] [INFO] [1798528733.899752972] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-1] [WARN] [1798528733.899901875] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[spawner-5] 1798528734.110825 [89]    spawner: selected interface "lo" is not multicast-capable: disabling multicast
+[spawner-4] 1798528734.111860 [89]    spawner: selected interface "lo" is not multicast-capable: disabling multicast
+[ros2_control_node-1] [INFO] [1798528734.151952849] [controller_manager]: Loading controller 'scaled_joint_trajectory_controller'
+[ros2_control_node-1] [INFO] [1798528734.167957107] [scaled_joint_trajectory_controller]: Using scaling state from the hardware from interface speed_scaling/speed_scaling_factor.
+[ros2_control_node-1] [WARN] [1798528734.175922003] [scaled_joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[ros2_control_node-1] [INFO] [1798528734.178680502] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-5] [INFO] [1798528734.198513712] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mscaled_joint_trajectory_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.200443516] [controller_manager]: Configuring controller 'scaled_joint_trajectory_controller'
+[ros2_control_node-1] [INFO] [1798528734.200843115] [scaled_joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-1] [INFO] [1798528734.200895597] [scaled_joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-1] [INFO] [1798528734.200950233] [scaled_joint_trajectory_controller]: Using 'splines' interpolation method.
+[ros2_control_node-1] [INFO] [1798528734.202132713] [scaled_joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[ros2_control_node-1] [INFO] [1798528734.205815010] [scaled_joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-1] [INFO] [1798528734.212578581] [controller_manager]: Loading controller 'forward_velocity_controller'
+[spawner-4] [INFO] [1798528734.213485658] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[ros2_control_node-1] [INFO] [1798528734.224678641] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[ros2_control_node-1] [INFO] [1798528734.224831742] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-5] [INFO] [1798528734.225702501] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforward_velocity_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.228594258] [controller_manager]: Configuring controller 'forward_velocity_controller'
+[ros2_control_node-1] [INFO] [1798528734.229061943] [forward_velocity_controller]: configure successful
+[spawner-4] [INFO] [1798528734.235025146] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[ros2_control_node-1] [INFO] [1798528734.235841471] [controller_manager]: Loading controller 'forward_position_controller'
+[ros2_control_node-1] [INFO] [1798528734.246626692] [controller_manager]: Loading controller 'io_and_status_controller'
+[spawner-5] [INFO] [1798528734.247517067] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforward_position_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.256533376] [controller_manager]: Configuring controller 'forward_position_controller'
+[ros2_control_node-1] [INFO] [1798528734.257236923] [forward_position_controller]: configure successful
+[spawner-4] [INFO] [1798528734.257622535] [spawner_joint_state_broadcaster]: [94mLoaded [1mio_and_status_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.258545682] [controller_manager]: Configuring controller 'io_and_status_controller'
+[ros2_control_node-1] [INFO] [1798528734.274518000] [controller_manager]: Loading controller 'forward_effort_controller'
+[spawner-4] [INFO] [1798528734.275115490] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mio_and_status_controller[0m
+[spawner-5] [INFO] [1798528734.286932309] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforward_effort_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.287261216] [controller_manager]: Configuring controller 'forward_effort_controller'
+[ros2_control_node-1] [INFO] [1798528734.287833967] [forward_effort_controller]: configure successful
+[ros2_control_node-1] [INFO] [1798528734.288784277] [controller_manager]: Loading controller 'speed_scaling_state_broadcaster'
+[ros2_control_node-1] [INFO] [1798528734.295590540] [speed_scaling_state_broadcaster]: Loading UR SpeedScalingStateBroadcaster with tf_prefix:
+[spawner-4] [INFO] [1798528734.297307647] [spawner_joint_state_broadcaster]: [94mLoaded [1mspeed_scaling_state_broadcaster[0m
+[ros2_control_node-1] [INFO] [1798528734.297728042] [controller_manager]: Loading controller 'force_mode_controller'
+[ros2_control_node-1] [INFO] [1798528734.308756925] [controller_manager]: Configuring controller 'speed_scaling_state_broadcaster'
+[ros2_control_node-1] [INFO] [1798528734.308896405] [speed_scaling_state_broadcaster]: Publisher rate set to : 100.0 Hz
+[spawner-5] [INFO] [1798528734.309766804] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforce_mode_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.313216980] [controller_manager]: Configuring controller 'force_mode_controller'
+[spawner-4] [INFO] [1798528734.325065931] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mspeed_scaling_state_broadcaster[0m
+[ros2_control_node-1] [INFO] [1798528734.326378078] [controller_manager]: Loading controller 'passthrough_trajectory_controller'
+[ros2_control_node-1] [INFO] [1798528734.334521229] [controller_manager]: Loading controller 'force_torque_sensor_broadcaster'
+[spawner-5] [INFO] [1798528734.335144143] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mpassthrough_trajectory_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.346568320] [controller_manager]: Configuring controller 'passthrough_trajectory_controller'
+[spawner-4] [INFO] [1798528734.347750990] [spawner_joint_state_broadcaster]: [94mLoaded [1mforce_torque_sensor_broadcaster[0m
+[ros2_control_node-1] [INFO] [1798528734.350683087] [controller_manager]: Configuring controller 'force_torque_sensor_broadcaster'
+[ros2_control_node-1] [INFO] [1798528734.356653010] [controller_manager]: Loading controller 'freedrive_mode_controller'
+[spawner-4] [INFO] [1798528734.357198593] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mforce_torque_sensor_broadcaster[0m
+[spawner-5] [INFO] [1798528734.365375848] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mfreedrive_mode_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.365766151] [controller_manager]: Configuring controller 'freedrive_mode_controller'
+[ros2_control_node-1] [INFO] [1798528734.368626019] [controller_manager]: Loading controller 'ur_configuration_controller'
+[spawner-4] [INFO] [1798528734.379689479] [spawner_joint_state_broadcaster]: [94mLoaded [1mur_configuration_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.380739686] [controller_manager]: Configuring controller 'ur_configuration_controller'
+[ros2_control_node-1] [INFO] [1798528734.383310007] [controller_manager]: Loading controller 'tool_contact_controller'
+[spawner-5] [INFO] [1798528734.393279260] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mtool_contact_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.396498794] [controller_manager]: Configuring controller 'tool_contact_controller'
+[spawner-4] [INFO] [1798528734.397033204] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mur_configuration_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.402845484] [controller_manager]: Loading controller 'friction_model_controller'
+[spawner-4] [INFO] [1798528734.415534110] [spawner_joint_state_broadcaster]: [94mLoaded [1mfriction_model_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.416195039] [controller_manager]: Configuring controller 'friction_model_controller'
+[spawner-4] [INFO] [1798528734.422884018] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mfriction_model_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.424781833] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[ros2_control_node-1] [WARN] [1798528734.441242109] [joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-4] [INFO] [1798528734.443815630] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_trajectory_controller[0m
+[ros2_control_node-1] [INFO] [1798528734.444737861] [controller_manager]: Configuring controller 'joint_trajectory_controller'
+[ros2_control_node-1] [INFO] [1798528734.444954051] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-1] [INFO] [1798528734.444982997] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-1] [INFO] [1798528734.445000194] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[ros2_control_node-1] [INFO] [1798528734.445553444] [joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[ros2_control_node-1] [INFO] [1798528734.448271148] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-4] [INFO] [1798528734.459194272] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_trajectory_controller[0m
+[INFO] [spawner-5]: process has finished cleanly [pid 929]
+[INFO] [spawner-4]: process has finished cleanly [pid 927]
+[ros2_control_node-1] [INFO] [1798528734.889882132] [joint_trajectory_controller]: Received new action goal
+[ros2_control_node-1] [INFO] [1798528734.889995741] [joint_trajectory_controller]: Accepted new action goal
+[ros2_control_node-1] [INFO] [1798528735.890282262] [joint_trajectory_controller]: Goal reached, success!
+[ros2_control_node-1] [INFO] [1798528736.092289244] [joint_trajectory_controller]: Received new action goal
+[ros2_control_node-1] [INFO] [1798528736.092403391] [joint_trajectory_controller]: Accepted new action goal
+[ros2_control_node-1] [INFO] [1798528743.450347808] [joint_trajectory_controller]: Goal reached, success!
+[ros2_control_node-1] [INFO] [1798528743.601459225] [joint_trajectory_controller]: Received new action goal
+[ros2_control_node-1] [INFO] [1798528743.601531957] [joint_trajectory_controller]: Accepted new action goal
+[ros2_control_node-1] [INFO] [1798528750.434297968] [joint_trajectory_controller]: Goal reached, success!
