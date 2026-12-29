@@ -1,0 +1,53 @@
+name: UR5e mock acceptance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    container: ros:humble-ros-base-jammy
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the workcell
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install UR and MoveIt dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-remove build-essential python3-colcon-common-extensions \
+            ros-humble-ur-robot-driver ros-humble-ur-moveit-config \
+            ros-humble-moveit-ros-planning-interface ros-humble-rmw-cyclonedds-cpp
+          mkdir -p build/ur5e
+          dpkg-query -W ros-humble-ur-robot-driver ros-humble-ur-moveit-config \
+            ros-humble-moveit-ros-planning-interface ros-humble-rmw-cyclonedds-cpp \
+            > build/ur5e/dependencies.tsv
+
+      - name: Verify all three mock scenarios
+        run: python3 verify_workcell.py
+
+      - name: Upload acceptance reports and logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ur5e-mock-acceptance
+          if-no-files-found: ignore
+          path: |
+            build/ur5e/dependencies.tsv
+            build/ur5e/acceptance.*/results.tsv
+            build/ur5e/acceptance.*/*.console.log
+            build/ur5e/*/cycle.log
+            build/ur5e/*/mock.log
+            build/ur5e/*/move-group.log
+            build/ur5e/*/client.stderr.log

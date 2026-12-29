@@ -31,6 +31,10 @@ python3 verify_workcell.py
 
 第三版从独立目录实跑时，绕障组的直接关节插值有 **8/21** 个状态无效，MoveIt 去程轨迹抽查 **0/117** 个无效。仿真作业位位置误差为 **0.605 mm**。 [验收记录与日志](docs/acceptance.md)
 
+## GitHub 自动验收
+
+推送到 `main`、提交拉取请求或手动运行 `UR5e mock acceptance` 时，GitHub Actions 会在 Ubuntu 22.04 / ROS 2 Humble 容器中执行同一条验收命令。运行结束后可在该次运行的 **Artifacts** 中下载 `ur5e-mock-acceptance`，查看 `results.tsv`、依赖版本和各场景日志。验收失败时也会保留已生成的日志。 [工作流配置](.github/workflows/workcell.yml)
+
 ## 系统链路
 
 ```mermaid
