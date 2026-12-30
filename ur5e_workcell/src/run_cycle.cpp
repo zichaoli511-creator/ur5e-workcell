@@ -1,4 +1,6 @@
 #include <controller_manager_msgs/srv/list_controllers.hpp>
+#include "workcell_action.hpp"
+
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit/move_group_interface/move_group_interface.h>
 #include <moveit/planning_scene_interface/planning_scene_interface.h>
@@ -34,6 +36,7 @@ using ListControllers = controller_manager_msgs::srv::ListControllers;
 using GetStateValidity = moveit_msgs::srv::GetStateValidity;
 using StateValidityClient = rclcpp::Client<GetStateValidity>;
 using JointTarget = std::map<std::string, double>;
+using ur5e_workcell::WorkcellAction;
 
 constexpr double final_tolerance_rad = 0.01;
 constexpr double tool_position_tolerance_m = 0.005;
@@ -190,13 +193,21 @@ MoveGroup::Plan plan_motion(MoveGroup& arm, const rclcpp::Logger& logger, const 
 }
 
 moveit::core::RobotStatePtr execute_motion(MoveGroup& arm, const rclcpp::Logger& logger,
-                                          const std::string& stage, const MoveGroup::Plan& plan)
+                                          const std::string& stage, const MoveGroup::Plan& plan,
+                                          WorkcellAction* action)
 {
-    const auto execution_result = arm.execute(plan);
-    RCLCPP_INFO(logger, "stage=%s execute_code=%d", stage.c_str(), execution_result.val);
-    if (execution_result.val != moveit::core::MoveItErrorCode::SUCCESS)
+    if (action)
     {
-        throw std::runtime_error(stage + ": trajectory execution failed");
+        action->execute(arm, plan);
+    }
+    else
+    {
+        const auto execution_result = arm.execute(plan);
+        RCLCPP_INFO(logger, "stage=%s execute_code=%d", stage.c_str(), execution_result.val);
+        if (execution_result.val != moveit::core::MoveItErrorCode::SUCCESS)
+        {
+            throw std::runtime_error(stage + ": trajectory execution failed");
+        }
     }
 
     const auto final_state = arm.getCurrentState(5.0);
@@ -208,15 +219,19 @@ moveit::core::RobotStatePtr execute_motion(MoveGroup& arm, const rclcpp::Logger&
 }
 
 void move_joints(MoveGroup& arm, const rclcpp::Logger& logger,
-                 const std::string& stage, const JointTarget& target)
+                 const std::string& stage, const JointTarget& target, WorkcellAction* action)
 {
+    if (action)
+    {
+        action->begin_stage(stage);
+    }
     arm.clearPoseTargets();
     if (!arm.setJointValueTarget(target))
     {
         throw std::runtime_error(stage + ": joint target is out of bounds");
     }
     const auto plan = plan_motion(arm, logger, stage);
-    const auto final_state = execute_motion(arm, logger, stage, plan);
+    const auto final_state = execute_motion(arm, logger, stage, plan, action);
     double max_error = 0.0;
     for (const auto& [name, goal_rad] : target)
     {
@@ -446,8 +461,13 @@ JointTarget solve_work_pose(const rclcpp::Node::SharedPtr& node,
     return target;
 }
 
-void move_to_work_pose(MoveGroup& arm, const rclcpp::Node::SharedPtr& node, bool blocked, bool detour)
+void move_to_work_pose(MoveGroup& arm, const rclcpp::Node::SharedPtr& node,
+                       bool blocked, bool detour, WorkcellAction* action)
 {
+    if (action)
+    {
+        action->begin_stage("move_to_work");
+    }
     geometry_msgs::msg::PoseStamped goal;
     goal.header.frame_id = base_frame;
     goal.pose.position.x = work_position[0];
@@ -471,7 +491,7 @@ void move_to_work_pose(MoveGroup& arm, const rclcpp::Node::SharedPtr& node, bool
     {
         verify_detour(node, plan);
     }
-    const auto final_state = execute_motion(arm, logger, "move_to_work", plan);
+    const auto final_state = execute_motion(arm, logger, "move_to_work", plan, action);
     // Compute the measured relative pose from the latest joint state using FK.
     const Eigen::Isometry3d measured = final_state->getGlobalLinkTransform(base_frame).inverse() *
                                        final_state->getGlobalLinkTransform(tool_frame);
@@ -504,8 +524,10 @@ int main(int argc, char** argv)
     std::thread spin_thread([&executor] { executor.spin(); });
 
     int exit_code = 0;
+    std::unique_ptr<WorkcellAction> action;
     try
     {
+        const bool serve_action = node->declare_parameter("serve_action", false);
         const bool use_workcell_scene = node->declare_parameter("use_workcell_scene", false);
         const bool block_work_pose = node->declare_parameter("block_work_pose", false);
         const bool add_path_obstacle = node->declare_parameter("add_path_obstacle", false);
@@ -541,17 +563,28 @@ int main(int argc, char** argv)
                 add_box(scene, logger, path_obstacle_id, {0.42, 0.35, 0.84}, {0.16, 0.18, 0.16});
             }
         }
-        move_joints(arm, logger, "move_to_ready", ready);
-        if (use_workcell_scene)
+        const auto run_cycle = [&] {
+            move_joints(arm, logger, "move_to_ready", ready, action.get());
+            if (use_workcell_scene)
+            {
+                move_to_work_pose(arm, node, block_work_pose, add_path_obstacle, action.get());
+            }
+            else
+            {
+                move_joints(arm, logger, "move_to_work", work, action.get());
+            }
+            move_joints(arm, logger, "return_to_ready", ready, action.get());
+        };
+        if (serve_action)
         {
-            move_to_work_pose(arm, node, block_work_pose, add_path_obstacle);
+            action = std::make_unique<WorkcellAction>(node);
+            action->serve(run_cycle);
         }
         else
         {
-            move_joints(arm, logger, "move_to_work", work);
+            run_cycle();
+            RCLCPP_INFO(logger, "cycle=SUCCEEDED");
         }
-        move_joints(arm, logger, "return_to_ready", ready);
-        RCLCPP_INFO(logger, "cycle=SUCCEEDED");
     }
     catch (const std::exception& error)
     {

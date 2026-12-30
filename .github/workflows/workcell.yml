@@ -28,7 +28,8 @@ jobs:
           apt-get update
           apt-get install -y --no-remove build-essential python3-colcon-common-extensions \
             ros-humble-ur-robot-driver ros-humble-ur-moveit-config \
-            ros-humble-moveit-ros-planning-interface ros-humble-rmw-cyclonedds-cpp
+            ros-humble-moveit-ros-planning-interface ros-humble-rmw-cyclonedds-cpp \
+            ros-humble-rosidl-default-generators
           mkdir -p build/ur5e
           dpkg-query -W ros-humble-ur-robot-driver ros-humble-ur-moveit-config \
             ros-humble-moveit-ros-planning-interface ros-humble-rmw-cyclonedds-cpp \
@@ -36,6 +37,9 @@ jobs:
 
       - name: Verify all three mock scenarios
         run: python3 verify_workcell.py
+
+      - name: Verify workcell action cancellation and restart
+        run: bash ./复跑往返.sh verify-action
 
       - name: Upload acceptance reports and logs
         if: ${{ !cancelled() }}
@@ -48,6 +52,7 @@ jobs:
             build/ur5e/acceptance.*/results.tsv
             build/ur5e/acceptance.*/*.console.log
             build/ur5e/*/cycle.log
+            build/ur5e/*/action-server.log
             build/ur5e/*/mock.log
             build/ur5e/*/move-group.log
             build/ur5e/*/client.stderr.log

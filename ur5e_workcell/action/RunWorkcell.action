@@ -1,0 +1,7 @@
+# An empty goal starts one ready -> work -> ready cycle.
+---
+string stage
+string message
+---
+string stage
+string phase
